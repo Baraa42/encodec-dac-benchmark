@@ -1,0 +1,138 @@
+% Compile with pdflatex twice, from the extracted source directory.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.82in,bottom=.86in,footskip=28pt]{geometry}
+\usepackage{graphicx,booktabs,caption,xcolor}
+\graphicspath{{docs/figures/final/}{../figures/final/}{figures/final/}}
+\definecolor{heading}{HTML}{123345}
+\definecolor{link}{HTML}{005E7B}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={EnCodec and DAC at Matched Bitrates: Reconstruction Quality and Codebook Use on LibriSpeech},pdfauthor={Elbaraa Elalami}}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\captionsetup[table]{position=top}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.46em plus .08em minus .04em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\intextsep}{10pt plus 2pt minus 3pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{.975}
+\raggedbottom
+\begin{document}
+{\color{heading}\rule{\linewidth}{1.1pt}\par}
+\vspace{.55em}
+{\color{heading}\bfseries\fontsize{20.74}{26}\selectfont EnCodec and DAC at Matched Bitrates\par}
+{\color{heading}\fontsize{17.28}{21}\selectfont Reconstruction Quality and Codebook Use on LibriSpeech\par}
+\vspace{.55em}
+{\bfseries Elbaraa Elalami\par}
+{\small Independent Researcher\\
+December 2026\par}
+\section*{Abstract}
+
+How closely do two pretrained neural codecs reconstruct clean speech at the same token budget? We evaluated EnCodec and Descript Audio Codec (DAC) on 120 utterances from 40 speakers at five rates. At 3, 6, 12 and 24 kbps, all six objective metrics favored DAC. At 1.5 kbps, the ranking depended on the metric. DAC scored better on scale-invariant waveform fidelity and spectral distance, while EnCodec scored better on both speech measures. At 24 kbps, DAC used a larger fraction of its codebooks on average. The experiment measures differences between two checkpoints and cannot isolate their causes.
+
+\section{Experimental design}
+
+We used 60 utterances from 20 LibriSpeech dev-clean speakers to develop the evaluation. Before accessing test-clean, we fixed the sampling, alignment and analysis rules. We drew three recordings without replacement from each of its 40 speakers (seed 42), yielding 16.17 minutes of read English speech [3]. No speakers or utterances overlapped with the development sample. We retained every selected recording.
+
+We resampled mono audio from 16 to 24 kHz for the two frozen 24 kHz checkpoints [1, 2]. Each model encoded every utterance and decoded its discrete indices at each rate. This produced 1,200 reconstructions and 7,200 metric values. Upsampling preserves the source bandwidth constraint.
+
+\subsection{Matching the token budget}
+
+Residual vector quantization (RVQ) represents each frame with a sequence of indices. Each additional stage encodes a correction to the previous approximation. Both models produce 75 frames per second and select one of 1,024 entries per active stage, requiring 10 bits per fixed-width index. With $Q$ stages, the nominal rate is $75\times Q\times10$ bits per second.
+
+\begin{table}[h!]\centering\small
+\caption{Nominal and pooled payload rates for both codecs on test-clean.}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Active stages & 2 & 4 & 8 & 16 & 32\\
+Nominal rate (kbps) &1.5&3&6&12&24\\
+Pooled payload (kbps)&1.501&3.002&6.004&12.009&24.018\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Both codecs produced identical token counts at each matched rate. Pooled rates divide all index bits by the total original duration. The final partial frame adds a small cost. These figures exclude container metadata and assume no entropy coding.
+
+\clearpage\section{Reconstruction metrics and alignment}
+
+Mean squared error (MSE) measures sample-wise error. Signal-to-noise ratio (SNR) compares reference energy with error energy. Zero-mean scale-invariant signal-to-distortion ratio (SI-SDR) allows a global gain adjustment before measuring residual distortion. Both ratios are in decibels.
+
+Multi-resolution short-time Fourier transform distance (MR-STFT) measures spectral mismatch. At each resolution we sum spectral convergence and mean absolute log-magnitude error, then average over three centered Hann windows. The FFT, hop and window lengths in samples are $(512,120,480)$, $(1024,240,960)$ and $(2048,480,1920)$, with numerical floors of $10^{-7}$.
+
+For speech, we resampled both aligned signals to 16 kHz. Short-time objective intelligibility (STOI) estimates intelligibility. Wideband perceptual evaluation of speech quality (PESQ) estimates perceived quality. No listeners rated the clips.
+
+Development recordings showed a consistent eight-sample offset for DAC at 24 kbps. For a reference of length $N$, we used samples $[8,N)$ of the reference and EnCodec output and $[0,N-8)$ of DAC. We applied the same rule at every rate. Cross-correlation served only as a diagnostic, so an unusual lag could neither change the scoring window nor exclude a clip.
+
+\section{Rate--distortion results}
+
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{rates_ci.pdf}
+\caption{Speaker-balanced test-clean means with pointwise 95\% speaker-bootstrap intervals. Each step along the horizontal axis doubles the token budget.}\end{figure}
+
+Both codecs improved on all six measures at every increase in bitrate. The SI-SDR gap grew from 0.86 dB at 1.5 kbps to 7.28 dB at 24 kbps. The final doubling from 12 to 24 kbps added 3.57 dB for DAC and 0.91 dB for EnCodec. The PESQ gap instead peaked at 12 kbps.
+
+\clearpage\section{Paired comparison of the codecs}
+
+We averaged each speaker's three recordings first. We then resampled 40 speakers with replacement 10,000 times (seed 42), sharing draws across codecs, rates and metrics. Intervals use the 2.5th and 97.5th percentiles of the replicate means or paired differences. They are pointwise and unadjusted for multiple comparisons. The 30 comparisons are correlated.
+
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{differences.pdf}
+\caption{Paired differences on test-clean. Each estimate subtracts EnCodec from DAC on the same speakers. The arrows show which direction favors DAC.}\end{figure}
+
+\subsection{Metric disagreement at 1.5 kbps}
+
+\begin{table}[h!]\centering\small
+\caption{Paired differences (DAC minus EnCodec) with two active stages per frame.}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+Metric & Difference & Pointwise 95\% interval & Favored codec\\
+\midrule
+MSE ($\times10^{-5}$)&$-3.16$&$[-8.46,\ 2.44]$&Inconclusive\\
+SNR (dB)&$+0.078$&$[-0.033,\ 0.184]$&Inconclusive\\
+SI-SDR (dB)&$+0.859$&$[0.554,\ 1.254]$&DAC\\
+MR-STFT&$-0.176$&$[-0.215,\ -0.136]$&DAC\\
+STOI&$-0.0089$&$[-0.0124,\ -0.0054]$&EnCodec\\
+PESQ&$-0.049$&$[-0.080,\ -0.019]$&EnCodec\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At 1.5 kbps, a smaller spectral error coexisted with lower speech scores for DAC. At the four higher rates, all 24 intervals excluded zero in DAC's favor. At 6 kbps, mean SI-SDR was 8.35 dB for DAC and 5.44 dB for EnCodec, a paired gain of 2.91 dB [2.68, 3.17]. The corresponding PESQ gain was 0.680 [0.632, 0.728].
+
+\clearpage\setlength{\parskip}{3pt}\setlength{\intextsep}{6pt}\captionsetup{skip=5pt}\section{Codebook utilization}
+
+For each stage we pooled indices across recordings. Utilization is the fraction of the 1,024 possible entries observed at least once. With empirical frequencies $p_k$, entropy is $H=-\sum_{k:p_k>0}p_k\log_2 p_k$. Perplexity $2^H$ gives the number of equally likely entries with the same entropy. We averaged each statistic separately across 32 stages.
+
+\begin{figure}[h!]\centering\includegraphics[width=\linewidth]{codebook_usage.pdf}
+\caption{Observed usage on test-clean at 24 kbps. Each stage received 72,830 indices per codec. Longer utterances contribute more frames to this analysis.}\end{figure}
+
+\begin{table}[h!]\centering\small
+\caption{Mean codebook statistics across the 32 RVQ stages at 24 kbps.}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Codec & Utilization & Entropy (bits) & Perplexity\\
+\midrule
+EnCodec &73.52\%&8.569&382.33\\
+DAC &99.69\%&9.866&954.76\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+DAC used nearly every entry in most stages. EnCodec varied more across stages, with utilization rising from 53.32\% at stage 18 to 77.05\% at stage 19. The development sample showed a similar change. A finite sample can miss rare entries, so unused codes alone do not demonstrate codebook collapse.
+
+\section{Interpretation and limitations}
+
+The two checkpoints spent the same fixed-width payload even when their token frequencies differed. Marginal entropy ignores dependencies across frames and stages. These measurements cannot explain why the reconstruction scores differ or predict the savings from a particular entropy coder.
+
+The conclusions apply to clean read English speech and the tested checkpoints. Possible overlap with codec pretraining data is unknown. The comparison leaves open how listeners would rank the reconstructions, particularly at 1.5 kbps, and how the models perform on spontaneous speech, noise or music.
+
+\medskip\textbf{Reproducibility.}\enspace{\small\raggedright Repository \texttt{Baraa42/neural-audio-codec-research}. Inference \texttt{83104b3}. Archive \texttt{c7cf160}. The frozen protocol is in \texttt{docs/experimental\_protocol.md}. The directory \texttt{results/publication/} contains the manifests, observations and paired estimates.\par}
+
+\medskip\textbf{References}
+
+\begingroup\small\setlength{\parskip}{2pt}
+
+[1] A. D\'efossez et al. High Fidelity Neural Audio Compression. \href{https://arxiv.org/abs/2210.13438}{arXiv:2210.13438}, 2022.
+
+{[2]} R. Kumar et al. High-Fidelity Audio Compression with Improved RVQGAN. \href{https://arxiv.org/abs/2306.06546}{arXiv:2306.06546}, 2023.
+
+{[3]} V. Panayotov et al. LibriSpeech. OpenSLR 12, 2015. \href{https://www.openslr.org/12/}{openslr.org/12/}.
+
+\endgroup\end{document}

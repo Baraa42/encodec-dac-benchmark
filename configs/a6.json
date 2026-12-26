@@ -1,0 +1,30 @@
+{
+  "split": "test-clean",
+  "sampling": {"speakers": 40, "utterances": 3, "seed": 42},
+  "alignment": {"reference": 8, "encodec": 8, "dac": 0},
+  "bitrates": [1.5, 3, 6, 12, 24],
+  "device": "auto",
+  "protocol": {
+    "dataset": "LibriSpeech",
+    "shard_sha256": "7113aa4c3cf963fb54697145719a7725f984c8836d1c494a554cbb9f1a017df0",
+    "expected_utterances": 120,
+    "expected_reconstructions": 1200,
+    "sample_rate": 24000,
+    "checkpoints": {
+      "EnCodec": "encodec_24khz-d7cc33bc.th",
+      "DAC": "weights_24khz_8kbps_0.0.4.pth"
+    },
+    "metrics": ["MSE", "SNR", "SI-SDR", "MR-STFT", "STOI", "PESQ"],
+    "bootstrap": {
+      "unit": "speaker",
+      "paired": true,
+      "replicates": 10000,
+      "seed": 42,
+      "confidence": 0.95,
+      "interval": "pointwise percentile",
+      "difference": "DAC minus EnCodec",
+      "multiplicity_adjustment": false
+    },
+    "codebook": {"kbps": 24, "stages": 32, "entries": 1024, "pooling": "frames"}
+  }
+}

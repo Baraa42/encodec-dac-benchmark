@@ -1,0 +1,6 @@
+{
+  "sampling": {"speakers": 20, "utterances": 3, "seed": 42},
+  "alignment": {"reference": 8, "encodec": 8, "dac": 0},
+  "bitrates": [1.5, 3, 6, 12, 24],
+  "device": "auto"
+}

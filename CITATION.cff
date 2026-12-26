@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Cite the report for the findings. Cite the software separately when reusing the code."
+type: software
+title: "Neural audio codec research software"
+authors:
+  - given-names: Elbaraa
+    family-names: Elalami
+    orcid: "https://orcid.org/0009-0006-9161-5837"
+repository-code: "https://github.com/Baraa42/encodec-dac-benchmark"
+license: MIT
+preferred-citation:
+  type: report
+  title: "EnCodec and DAC at Matched Bitrates: Reconstruction Quality and Codebook Use on LibriSpeech"
+  authors:
+    - given-names: Elbaraa
+      family-names: Elalami
+      orcid: "https://orcid.org/0009-0006-9161-5837"
+  publisher:
+    name: Zenodo
+  date-published: "2026-12-26"
+  year: 2026
+  version: "1.0.0"
+  doi: "10.5281/zenodo.25655345"
+  license: CC-BY-4.0

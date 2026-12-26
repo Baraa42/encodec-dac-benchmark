@@ -1,0 +1,314 @@
+{
+  "rate": 24000,
+  "records": [
+    {
+      "duration": 4.02,
+      "id": "174-50561-0000",
+      "speaker_id": 174
+    },
+    {
+      "duration": 5.705,
+      "id": "174-50561-0005",
+      "speaker_id": 174
+    },
+    {
+      "duration": 3.010083333333333,
+      "id": "174-84280-0014",
+      "speaker_id": 174
+    },
+    {
+      "duration": 2.46,
+      "id": "251-137823-0024",
+      "speaker_id": 251
+    },
+    {
+      "duration": 5.555,
+      "id": "251-118436-0020",
+      "speaker_id": 251
+    },
+    {
+      "duration": 8.79,
+      "id": "251-136532-0012",
+      "speaker_id": 251
+    },
+    {
+      "duration": 4.74,
+      "id": "652-130737-0009",
+      "speaker_id": 652
+    },
+    {
+      "duration": 4.67,
+      "id": "652-130737-0013",
+      "speaker_id": 652
+    },
+    {
+      "duration": 3.965,
+      "id": "652-130737-0011",
+      "speaker_id": 652
+    },
+    {
+      "duration": 9.26,
+      "id": "777-126732-0056",
+      "speaker_id": 777
+    },
+    {
+      "duration": 6.16,
+      "id": "777-126732-0059",
+      "speaker_id": 777
+    },
+    {
+      "duration": 3.02,
+      "id": "777-126732-0022",
+      "speaker_id": 777
+    },
+    {
+      "duration": 5.16,
+      "id": "1988-147956-0009",
+      "speaker_id": 1988
+    },
+    {
+      "duration": 3.855,
+      "id": "1988-147956-0010",
+      "speaker_id": 1988
+    },
+    {
+      "duration": 16.825,
+      "id": "1988-148538-0000",
+      "speaker_id": 1988
+    },
+    {
+      "duration": 4.005,
+      "id": "2277-149896-0034",
+      "speaker_id": 2277
+    },
+    {
+      "duration": 6.3,
+      "id": "2277-149896-0030",
+      "speaker_id": 2277
+    },
+    {
+      "duration": 6.54,
+      "id": "2277-149897-0002",
+      "speaker_id": 2277
+    },
+    {
+      "duration": 5.845,
+      "id": "2412-153954-0005",
+      "speaker_id": 2412
+    },
+    {
+      "duration": 16.615,
+      "id": "2412-153948-0006",
+      "speaker_id": 2412
+    },
+    {
+      "duration": 10.22,
+      "id": "2412-153954-0006",
+      "speaker_id": 2412
+    },
+    {
+      "duration": 6.395,
+      "id": "2428-83699-0037",
+      "speaker_id": 2428
+    },
+    {
+      "duration": 2.63,
+      "id": "2428-83705-0010",
+      "speaker_id": 2428
+    },
+    {
+      "duration": 4.265,
+      "id": "2428-83705-0005",
+      "speaker_id": 2428
+    },
+    {
+      "duration": 13.6,
+      "id": "2803-161169-0014",
+      "speaker_id": 2803
+    },
+    {
+      "duration": 6.1,
+      "id": "2803-154328-0005",
+      "speaker_id": 2803
+    },
+    {
+      "duration": 2.765,
+      "id": "2803-154320-0009",
+      "speaker_id": 2803
+    },
+    {
+      "duration": 6.825,
+      "id": "2902-9008-0012",
+      "speaker_id": 2902
+    },
+    {
+      "duration": 24.395,
+      "id": "2902-9008-0002",
+      "speaker_id": 2902
+    },
+    {
+      "duration": 8.02,
+      "id": "2902-9008-0010",
+      "speaker_id": 2902
+    },
+    {
+      "duration": 10.21,
+      "id": "3170-137482-0015",
+      "speaker_id": 3170
+    },
+    {
+      "duration": 2.47,
+      "id": "3170-137482-0013",
+      "speaker_id": 3170
+    },
+    {
+      "duration": 17.855,
+      "id": "3170-137482-0007",
+      "speaker_id": 3170
+    },
+    {
+      "duration": 14.15,
+      "id": "3576-138058-0039",
+      "speaker_id": 3576
+    },
+    {
+      "duration": 20.725,
+      "id": "3576-138058-0035",
+      "speaker_id": 3576
+    },
+    {
+      "duration": 22.99,
+      "id": "3576-138058-0024",
+      "speaker_id": 3576
+    },
+    {
+      "duration": 4.415,
+      "id": "3752-4944-0001",
+      "speaker_id": 3752
+    },
+    {
+      "duration": 3.205,
+      "id": "3752-4944-0030",
+      "speaker_id": 3752
+    },
+    {
+      "duration": 3.4,
+      "id": "3752-4943-0012",
+      "speaker_id": 3752
+    },
+    {
+      "duration": 19.275,
+      "id": "5536-43359-0011",
+      "speaker_id": 5536
+    },
+    {
+      "duration": 10.4,
+      "id": "5536-43358-0013",
+      "speaker_id": 5536
+    },
+    {
+      "duration": 4.625,
+      "id": "5536-43359-0015",
+      "speaker_id": 5536
+    },
+    {
+      "duration": 2.865,
+      "id": "5694-64029-0017",
+      "speaker_id": 5694
+    },
+    {
+      "duration": 7.27,
+      "id": "5694-64029-0006",
+      "speaker_id": 5694
+    },
+    {
+      "duration": 6.385,
+      "id": "5694-64029-0031",
+      "speaker_id": 5694
+    },
+    {
+      "duration": 4.455,
+      "id": "6241-61946-0017",
+      "speaker_id": 6241
+    },
+    {
+      "duration": 5.515,
+      "id": "6241-61946-0004",
+      "speaker_id": 6241
+    },
+    {
+      "duration": 4.62,
+      "id": "6241-66616-0015",
+      "speaker_id": 6241
+    },
+    {
+      "duration": 3.42,
+      "id": "6295-244435-0034",
+      "speaker_id": 6295
+    },
+    {
+      "duration": 3.71,
+      "id": "6295-244435-0029",
+      "speaker_id": 6295
+    },
+    {
+      "duration": 4.57,
+      "id": "6295-64301-0014",
+      "speaker_id": 6295
+    },
+    {
+      "duration": 15.43,
+      "id": "6319-57405-0009",
+      "speaker_id": 6319
+    },
+    {
+      "duration": 10.73,
+      "id": "6319-275224-0014",
+      "speaker_id": 6319
+    },
+    {
+      "duration": 5.71,
+      "id": "6319-57405-0004",
+      "speaker_id": 6319
+    },
+    {
+      "duration": 5.7,
+      "id": "8297-275156-0012",
+      "speaker_id": 8297
+    },
+    {
+      "duration": 7.61,
+      "id": "8297-275154-0010",
+      "speaker_id": 8297
+    },
+    {
+      "duration": 3.105,
+      "id": "8297-275155-0010",
+      "speaker_id": 8297
+    },
+    {
+      "duration": 4.325,
+      "id": "8842-304647-0012",
+      "speaker_id": 8842
+    },
+    {
+      "duration": 31.7,
+      "id": "8842-304647-0002",
+      "speaker_id": 8842
+    },
+    {
+      "duration": 4.915,
+      "id": "8842-302201-0009",
+      "speaker_id": 8842
+    }
+  ],
+  "sampling": {
+    "seed": 42,
+    "speakers": 20,
+    "utterances": 3
+  },
+  "sha256": "c816e936fed8b83d5e3de28795bff1bcd3b46b3f1a5815bad4395d20186a9770",
+  "shard": "0000.parquet",
+  "source_rate": 16000,
+  "split": "dev-clean"
+}

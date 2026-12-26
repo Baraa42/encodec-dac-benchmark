@@ -1,0 +1,96 @@
+{
+  "checkpoints": {
+    "DAC": "weights_24khz_8kbps_0.0.4.pth",
+    "EnCodec": "encodec_24khz-d7cc33bc.th"
+  },
+  "confidence": 0.95,
+  "config": {
+    "alignment": {
+      "dac": 0,
+      "encodec": 8,
+      "reference": 8
+    },
+    "bitrates": [
+      1.5,
+      3,
+      6,
+      12,
+      24
+    ],
+    "device": "auto",
+    "sampling": {
+      "seed": 42,
+      "speakers": 40,
+      "utterances": 3
+    },
+    "split": "test-clean"
+  },
+  "device": "analysis-only",
+  "git": "83104b31352749355034e151b8f3d1801fe1e1c4",
+  "input_sha256": "c42c8b3051ae979b98b87a4fea61313cf6b5cb3553ca7ab83a5ddf8912253974",
+  "interval": "pointwise percentile, paired speakers, unadjusted",
+  "manifest_sha256": "131ae7d38dc61c86843259a5e422c2766789712b56f43ee4036df9a5bdaa0c2b",
+  "protocol": {
+    "bootstrap": {
+      "confidence": 0.95,
+      "difference": "DAC minus EnCodec",
+      "interval": "pointwise percentile",
+      "multiplicity_adjustment": false,
+      "paired": true,
+      "replicates": 10000,
+      "seed": 42,
+      "unit": "speaker"
+    },
+    "checkpoints": {
+      "DAC": "weights_24khz_8kbps_0.0.4.pth",
+      "EnCodec": "encodec_24khz-d7cc33bc.th"
+    },
+    "codebook": {
+      "entries": 1024,
+      "kbps": 24,
+      "pooling": "frames",
+      "stages": 32
+    },
+    "dataset": "LibriSpeech",
+    "expected_reconstructions": 1200,
+    "expected_utterances": 120,
+    "metrics": [
+      "MSE",
+      "SNR",
+      "SI-SDR",
+      "MR-STFT",
+      "STOI",
+      "PESQ"
+    ],
+    "sample_rate": 24000,
+    "shard_sha256": "7113aa4c3cf963fb54697145719a7725f984c8836d1c494a554cbb9f1a017df0"
+  },
+  "python": "3.12.15",
+  "replicates": 10000,
+  "source_sha256": {
+    "__init__.py": "d04a8187665b5beaa8479bdfe2665a9f3a9ef41fb2320d7f8998fafbd638206b",
+    "analysis.py": "9b7e9820b121d9aa27a38da6007e0d6f38e0031c863463b311162d05e50fc4e4",
+    "benchmark.py": "05260b150b5dc284b34f8e0f70d440d5cc6ae505ab655986c9250def9963893a",
+    "codebook_analysis.py": "472326a807e9beb3cc636d7d6109076d252acbb57a04aae54c50695ea37c394d",
+    "codecs.py": "639fc2b66025d1986b0cfba42e10ab97c20dc28dc104cdbb353fd0b89f23883a",
+    "dataset.py": "6ea2cfbac6ba271bb2c36515cb04fe21b342a3461b9b1288dd0d30eb983a048e",
+    "metrics.py": "ee50d2180c79e809ebdf05508c151c80cd161e7dd0f442a299cbe70fb27f1f80",
+    "plots.py": "bf5d7b727fcd278370f5896e6f2e9af21e6eb21674c39200ec3415b3c6181021",
+    "quantization.py": "77635353cbb08e5497ba98fa0f80cc59149b1799674b629330baa3466b20d474"
+  },
+  "split": "test-clean",
+  "versions": {
+    "descript-audio-codec": "1.0.0",
+    "encodec": "0.1.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pesq": "0.0.4",
+    "pyarrow": "27.0.0",
+    "pystoi": "0.4.1",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0",
+    "torch": "2.15.0",
+    "torchaudio": "2.11.1"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "checkpoints": {
+    "DAC": "weights_24khz_8kbps_0.0.4.pth",
+    "EnCodec": "encodec_24khz-d7cc33bc.th"
+  },
+  "config": {
+    "alignment": {
+      "dac": 0,
+      "encodec": 8,
+      "reference": 8
+    },
+    "bitrates": [
+      1.5,
+      3,
+      6,
+      12,
+      24
+    ],
+    "device": "mps",
+    "sampling": {
+      "seed": 42,
+      "speakers": 20,
+      "utterances": 3
+    }
+  },
+  "device": "mps",
+  "git": "7bf60044af893cb58c84e4c9d0714dbaebb8237e",
+  "python": "3.12.15",
+  "source_sha256": {
+    "__init__.py": "d04a8187665b5beaa8479bdfe2665a9f3a9ef41fb2320d7f8998fafbd638206b",
+    "analysis.py": "9b7e9820b121d9aa27a38da6007e0d6f38e0031c863463b311162d05e50fc4e4",
+    "benchmark.py": "5f1e3844bf63b97318c4e39fd4bc9665ae483b64105a36d9a3c9bd77180c4f4b",
+    "codecs.py": "81a6eecd16d72e3e26aad7145560b3c2040a9ab23056cbd5f5effb257a4b9071",
+    "dataset.py": "72727fb46b4a1e2add6f96218d116cdbce667f8f5104d4f8fe69a1ccecc181c5",
+    "metrics.py": "ee50d2180c79e809ebdf05508c151c80cd161e7dd0f442a299cbe70fb27f1f80",
+    "plots.py": "235bf556919eaee1c3fe26c8be65f4a5aaf8d72dbc998055fda5e33ce1d6a535",
+    "quantization.py": "77635353cbb08e5497ba98fa0f80cc59149b1799674b629330baa3466b20d474"
+  },
+  "versions": {
+    "descript-audio-codec": "1.0.0",
+    "encodec": "0.1.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pesq": "0.0.4",
+    "pyarrow": "27.0.0",
+    "pystoi": "0.4.1",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0",
+    "torch": "2.15.0",
+    "torchaudio": "2.11.1"
+  }
+}
